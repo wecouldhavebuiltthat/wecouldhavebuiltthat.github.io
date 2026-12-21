@@ -1,0 +1,13 @@
+---
+// STUB from Phase 1. The Site agent replaces this page.
+import { getPublished, getVisible } from '../lib/projects';
+const total = (await getPublished()).length;
+const shown = await getVisible();
+---
+<html lang="en">
+  <head><meta charset="utf-8" /><title>We Could've Built That</title></head>
+  <body>
+    <p>Entries: {total}</p>
+    <ul>{shown.map((p) => <li>{p.data.title}{p.data.draft && ' (draft)'}</li>)}</ul>
+  </body>
+</html>
