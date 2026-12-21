@@ -8,19 +8,19 @@ vendor:
   - value: "Alvarez & Marsal"
     role: "Consultant the district hired to improve staff payroll and address the crisis. As of March 2023 the district had an $8.8 million contract with it."
     sources: [sf-standard-2023-03]
-cost: { value: 40000000, sources: [sfist-2024-03] }
+cost: { value: 40000000, sources: [sfist-2024-03], estimate: true }
 cost_note:
   value: "SFist (March 2024) says the district spent “an estimated $40 million” on EMPower, and that the initial contract was $9.5 million. This is an estimate, and SFist does not break it down. EdSource called it a $14 million system in September 2022. These are different reports from different dates, and they are not added together. Other figures on this page (the $2.8 million repair vote, the March 2023 payments to Infosys and Alvarez & Marsal) are separate and are not part of this number."
   sources: [sfist-2024-03, edsource-2022-09]
 start: { value: "2022-01", sources: [sfist-2024-03] }
-time_wasted: { value: "About two years of payment problems", sources: [sfist-2024-03] }
+time_wasted: { value: "Two years of payment problems", sources: [sfist-2024-03] }
 status: { value: "Dropped. In March 2024 the district announced it was replacing EMPower with a new system from Frontline Education, a transition expected to take a year and a half.", sources: [sfist-2024-03] }
 what_broke:
   - text: "EdSource reported in September 2022 that the EMPower payroll system had been full of bugs and problems since it launched in January."
     sources: [edsource-2022-09]
   - text: "Employees saw underpayments, canceled benefits, tax errors and delayed retirement contributions after the January 2022 rollout."
     sources: [sf-standard-2023-03]
-  - text: "Before the teachers union ended its occupation of district headquarters, administrators had to make good on roughly 1,000 underpayments, incorrect payments and missing paychecks."
+  - text: "The teachers union agreed to call off its occupation of district headquarters after administrators finally made good on roughly 1,000 underpayments, incorrect payments and missing paychecks."
     sources: [sf-standard-2022-03]
   - text: "In March 2023 a district staff report listed 66 known defects in the system, plus another 20 needed fixes or new requirements."
     sources: [sf-standard-2023-03]
@@ -50,12 +50,10 @@ buyer_mistakes:
     sources: [sf-standard-2022-03]
   - text: "The contract said the district would not pay more than the original $9.5 million, yet the district granted Infosys two additional pay increases. The reviewer called that a “red flag.”"
     sources: [sf-standard-2022-03]
-  - text: "The reviewer saw no evidence that Infosys was ever in breach of contract. He said the problem was less the services Infosys delivered and more the contractual obligations the district defined."
+  - text: "The reviewer saw no evidence that Infosys was ever in breach of contract (the district has said it doesn’t fault the contractor). The Standard reported he was suggesting the fundamental issue was less about the services Infosys delivered and more about the company’s contractual obligations, as defined by the district. He said: “The vendor may have done exactly what it was asked [but] what they were asked was flawed, incomplete or inaccurate.”"
     sources: [sf-standard-2022-03]
 vendor_response:
   - text: "Infosys declined to comment when The Standard asked in March 2022."
-    sources: [sf-standard-2022-03]
-  - text: "A district spokesperson (not the vendor) said in March 2022 that the district believed the errors were not the direct result of the vendor’s performance."
     sources: [sf-standard-2022-03]
 rebuild_scope:
   summary: "A paycheck checker that runs on fake data. You enter hours, a pay rate and deductions, and it shows the pay you should expect. If the amount on your paycheck is different, it flags the mismatch. This is a practice project, not a replacement for any payroll system. It is not built in v1."
