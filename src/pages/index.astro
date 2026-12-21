@@ -31,7 +31,7 @@ const shown = await getVisible();
           <li class="card">
             {p.data.draft && <p class="draft-banner" style="margin-bottom:.75rem">DRAFT: dev only, not published</p>}
             <h2><a href={url(`projects/${p.id}/`)}>{p.data.title}</a></h2>
-            <p class={`cost${cost.length > 6 ? ' long' : ''}`}>{cost}<Cites project={p} ids={p.data.cost.sources} fromHome /></p>
+            <p class={`cost${cost.length > 6 ? ' long' : ''}`}>{p.data.cost.estimate && <><span class="est">Estimated</span>{' '}</>}{cost}<Cites project={p} ids={p.data.cost.sources} fromHome /></p>
             {human && <p class="human">{human.text}<Cites project={p} ids={human.sources} fromHome /></p>}
             <p class="wasted">Time wasted: {p.data.time_wasted.value}<Cites project={p} ids={p.data.time_wasted.sources} fromHome /></p>
             <a class="button alt" href={url(`projects/${p.id}/`)}>Read the full story<span class="sr-only"> of {p.data.title}</span></a>

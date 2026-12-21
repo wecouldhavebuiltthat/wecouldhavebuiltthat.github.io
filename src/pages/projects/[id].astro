@@ -24,7 +24,7 @@ const correction = correctionIssue(d.title, project.id);
 
   <p class="status">{d.status.value}<Cites project={project} ids={d.status.sources} /></p>
   <h1>{d.title}</h1>
-  <p class={`cost${cost.length > 6 ? ' long' : ''}`}>{cost}<Cites project={project} ids={d.cost.sources} /></p>
+  <p class={`cost${cost.length > 6 ? ' long' : ''}`}>{d.cost.estimate && <><span class="est">Estimated</span>{' '}</>}{cost}<Cites project={project} ids={d.cost.sources} /></p>
   <p class="cost-note">{d.cost_note.value}<Cites project={project} ids={d.cost_note.sources} /></p>
 
   <div class="actions">

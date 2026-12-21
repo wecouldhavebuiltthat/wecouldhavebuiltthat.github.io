@@ -13,9 +13,9 @@ const UNITS: [number, string][] = [
 ];
 
 /**
- * Whole dollars, compact when that loses nothing: 34000000 -> "$34M",
+ * Whole dollars, compact when that loses nothing: 40000000 -> "$40M",
  * 2800000 -> "$2.8M". If the stored number needs more than 3 significant
- * digits (34250000), show it in full rather than round it.
+ * digits (40250000), show it in full rather than round it.
  */
 export function formatCost(dollars: number): string {
   for (const [size, letter] of UNITS) {
