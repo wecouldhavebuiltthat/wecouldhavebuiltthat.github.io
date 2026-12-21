@@ -45,8 +45,12 @@ const project = z
         sources: sourceIds,
       }),
     ),
-    /** US dollars, as reported. Never a sum of overlapping figures. */
-    cost: fact(z.number().nonnegative()),
+    /**
+     * US dollars, as reported. Never a sum of overlapping figures.
+     * `estimate: true` when the source calls the figure an estimate
+     * ("an estimated $40 million"); the site must then label it as one.
+     */
+    cost: fact(z.number().nonnegative()).extend({ estimate: z.boolean().default(false) }),
     /** What the cost covers and as of when. */
     cost_note: fact(z.string()),
     start: fact(partialDate),
