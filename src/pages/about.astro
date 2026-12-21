@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import { correctionIssue, submitIssue } from '../lib/issues';
+import { url } from '../lib/format';
+---
+<Base title="About" description="How entries are sourced, reviewed and corrected.">
+  <div class="prose">
+    <h1>About</h1>
+    <p>We list public software projects that failed: what the public paid, who got the contract, what broke and who got hurt. Then we propose a small practice rebuild that people can work on together.</p>
+
+    <h2>How entries are sourced</h2>
+    <ul>
+      <li>Every fact cites a public source: a news story, audit, court filing or official report. The small numbers next to each fact link to that source.</li>
+      <li>The build rejects unsourced facts. An entry with a fact that has no source does not publish.</li>
+      <li>We never add costs together from overlapping figures. We show one reported number.</li>
+      <li>Each cost has a note saying what the number covers and as of when.</li>
+      <li>Entries name agencies and vendors. They never name rank-and-file employees.</li>
+      <li>Fault is shown on both sides: what the buyer got wrong, and what the vendor said, if anything public exists.</li>
+    </ul>
+
+    <h2>Review</h2>
+    <p>A person reviews every entry against its sources before it is published. Nothing goes up automatically.</p>
+
+    <h2>The rebuilds</h2>
+    <p>A rebuild is a practice project with fake data. It is not a replacement for the real system. Nothing is built yet.</p>
+
+    <h2>Fix a mistake</h2>
+    <p>If a claim is wrong, tell us which one and point to a public source. We will check it and fix the entry.</p>
+    <div class="actions">
+      <a class="button" href={correctionIssue()}>Request a correction</a>
+      <a class="button alt" href={submitIssue()}>Submit a failure</a>
+    </div>
+    <p class="small"><a href={url()}>Back to all projects</a></p>
+  </div>
+</Base>

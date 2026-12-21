@@ -1,0 +1,123 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cites from '../../components/Cites.astro';
+import { getVisible, type Project } from '../../lib/projects';
+import { formatCost, formatDate, url } from '../../lib/format';
+import { rebuildIssue, correctionIssue } from '../../lib/issues';
+
+export async function getStaticPaths() {
+  const projects = await getVisible();
+  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+const d = project.data;
+const cost = formatCost(d.cost.value);
+const rebuild = rebuildIssue(project.id, d.title);
+const correction = correctionIssue(d.title, project.id);
+---
+<Base title={d.title}>
+  {d.draft && <p class="draft-banner" role="note">DRAFT. Dev preview only. This entry is not published and its content is not verified.</p>}
+
+  <p class="status">{d.status.value}<Cites project={project} ids={d.status.sources} /></p>
+  <h1>{d.title}</h1>
+  <p class={`cost${cost.length > 6 ? ' long' : ''}`}>{cost}<Cites project={project} ids={d.cost.sources} /></p>
+  <p class="cost-note">{d.cost_note.value}<Cites project={project} ids={d.cost_note.sources} /></p>
+
+  <div class="actions">
+    <a class="button" href={rebuild}>I'll help rebuild this<span class="sr-only">: {d.title}</span></a>
+  </div>
+
+  <dl class="facts">
+    <div>
+      <dt>Agency</dt>
+      <dd>{d.agency.value}<Cites project={project} ids={d.agency.sources} /></dd>
+    </div>
+    <div>
+      <dt>{d.vendor.length === 1 ? 'Vendor' : 'Vendors'}</dt>
+      {d.vendor.map((v) => (
+        <dd>{v.value}{v.role && <span class="role"> ({v.role})</span>}<Cites project={project} ids={v.sources} /></dd>
+      ))}
+    </div>
+    <div>
+      <dt>Started</dt>
+      <dd>{formatDate(d.start.value)}<Cites project={project} ids={d.start.sources} /></dd>
+    </div>
+    {d.end && (
+      <div>
+        <dt>Ended</dt>
+        <dd>{formatDate(d.end.value)}<Cites project={project} ids={d.end.sources} /></dd>
+      </div>
+    )}
+    <div>
+      <dt>Time wasted</dt>
+      <dd>{d.time_wasted.value}<Cites project={project} ids={d.time_wasted.sources} /></dd>
+    </div>
+    <div>
+      <dt>Status</dt>
+      <dd>{d.status.value}<Cites project={project} ids={d.status.sources} /></dd>
+    </div>
+  </dl>
+
+  <h2>What broke</h2>
+  <ul>
+    {d.what_broke.map((c) => <li>{c.text}<Cites project={project} ids={c.sources} /></li>)}
+  </ul>
+
+  <h2>Who got hurt</h2>
+  <ul>
+    {d.human_impact.map((c) => <li>{c.text}<Cites project={project} ids={c.sources} /></li>)}
+  </ul>
+
+  <h2>Whose fault</h2>
+  <div class="fault">
+    <div>
+      <h3>What the buyer got wrong</h3>
+      <ul>
+        {d.buyer_mistakes.map((c) => <li>{c.text}<Cites project={project} ids={c.sources} /></li>)}
+      </ul>
+    </div>
+    <div>
+      <h3>What the vendor said</h3>
+      {d.vendor_response.length > 0 ? (
+        <ul>
+          {d.vendor_response.map((c) => <li>{c.text}<Cites project={project} ids={c.sources} /></li>)}
+        </ul>
+      ) : (
+        <p class="muted">No public response from the vendor is cited.</p>
+      )}
+    </div>
+  </div>
+
+  <h2>What a rebuild would cover</h2>
+  <p>{d.rebuild_scope.summary}</p>
+  <h3>Features</h3>
+  <ul>{d.rebuild_scope.features.map((f) => <li>{f}</li>)}</ul>
+  {d.rebuild_scope.not_included.length > 0 && (
+    <>
+      <h3>Not included</h3>
+      <ul>{d.rebuild_scope.not_included.map((f) => <li>{f}</li>)}</ul>
+    </>
+  )}
+  <p><strong>This is a practice project with fake data. It is not a replacement for the real system.</strong> Nothing is built yet.</p>
+  <div class="actions">
+    <a class="button" href={rebuild}>I'll help rebuild this<span class="sr-only">: {d.title}</span></a>
+  </div>
+
+  <h2>Sources</h2>
+  <ol class="sources">
+    {d.sources.map((s, i) => (
+      <li id={`source-${s.id}`}>
+        <span class="n">[{i + 1}]</span>{' '}
+        <a href={s.url} rel="noopener noreferrer">{s.title}</a>
+        <span class="meta">{s.publisher}{s.published ? `, published ${formatDate(s.published)}` : ''}. Accessed {formatDate(s.accessed)}.</span>
+      </li>
+    ))}
+  </ol>
+  <p class="small">Last verified: {formatDate(d.last_verified)}.</p>
+  <p class="small">Something wrong? <a href={correction}>Request a correction</a>.</p>
+  <p class="small"><a href={url()}>Back to all projects</a></p>
+</Base>

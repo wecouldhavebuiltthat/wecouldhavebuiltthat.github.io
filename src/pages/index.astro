@@ -1,13 +1,43 @@
 ---
-// STUB from Phase 1. The Site agent replaces this page.
+import Base from '../layouts/Base.astro';
+import Cites from '../components/Cites.astro';
 import { getPublished, getVisible } from '../lib/projects';
+import { formatCost, url } from '../lib/format';
+import { submitIssue } from '../lib/issues';
+
 const total = (await getPublished()).length;
 const shown = await getVisible();
 ---
-<html lang="en">
-  <head><meta charset="utf-8" /><title>We Could've Built That</title></head>
-  <body>
-    <p>Entries: {total}</p>
-    <ul>{shown.map((p) => <li>{p.data.title}{p.data.draft && ' (draft)'}</li>)}</ul>
-  </body>
-</html>
+<Base>
+  <h1>We Could've Built That</h1>
+  <p class="pitch">Public money bought software that failed. See what it cost and who it hurt, then help rebuild it as a practice project.</p>
+  <p class="total">{total} published {total === 1 ? 'entry' : 'entries'}</p>
+  <div class="actions" style="margin-top:0">
+    <a class="button" href={submitIssue()}>Submit a failure</a>
+  </div>
+
+  {shown.length === 0 ? (
+    <div class="empty">
+      <h2 style="border:0;margin:0 0 .5rem;padding:0">No entries yet</h2>
+      <p>Nothing is published yet. Every entry is checked by a person against public sources before it goes up.</p>
+      <p>Know a government software project that failed? Submit it, with sources.</p>
+    </div>
+  ) : (
+    <ul class="cards">
+      {shown.map((p) => {
+        const cost = formatCost(p.data.cost.value);
+        const human = p.data.human_impact[0];
+        return (
+          <li class="card">
+            {p.data.draft && <p class="draft-banner" style="margin-bottom:.75rem">DRAFT: dev only, not published</p>}
+            <h2><a href={url(`projects/${p.id}/`)}>{p.data.title}</a></h2>
+            <p class={`cost${cost.length > 6 ? ' long' : ''}`}>{cost}<Cites project={p} ids={p.data.cost.sources} fromHome /></p>
+            {human && <p class="human">{human.text}<Cites project={p} ids={human.sources} fromHome /></p>}
+            <p class="wasted">Time wasted: {p.data.time_wasted.value}<Cites project={p} ids={p.data.time_wasted.sources} fromHome /></p>
+            <a class="button alt" href={url(`projects/${p.id}/`)}>Read the full story<span class="sr-only"> of {p.data.title}</span></a>
+          </li>
+        );
+      })}
+    </ul>
+  )}
+</Base>

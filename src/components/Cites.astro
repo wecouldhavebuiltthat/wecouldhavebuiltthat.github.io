@@ -1,0 +1,25 @@
+---
+// Small numbered links from a fact to its entry in the sources list.
+import { sourceById, type Project } from '../lib/projects';
+import { url } from '../lib/format';
+interface Props {
+  project: Project;
+  ids: string[];
+  /** Link to the project page's source list (used on the home page cards). */
+  fromHome?: boolean;
+}
+const { project, ids, fromHome = false } = Astro.props;
+const page = fromHome ? url(`projects/${project.id}/`) : '';
+const cites = ids.map((id) => ({
+  id,
+  n: project.data.sources.findIndex((s) => s.id === id) + 1,
+  title: sourceById(project, id).title,
+}));
+---
+{cites.length > 0 && (
+  <sup class="cites">
+    {cites.map((c) => (
+      <a href={`${page}#source-${c.id}`} aria-label={`Source ${c.n}: ${c.title}`}>[{c.n}]</a>
+    ))}
+  </sup>
+)}

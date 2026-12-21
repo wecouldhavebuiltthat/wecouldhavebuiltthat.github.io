@@ -1,0 +1,36 @@
+---
+import '../styles/global.css';
+import { SITE_NAME } from '../site.config';
+import { url } from '../lib/format';
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title,
+  description = 'Public software projects that failed: what taxpayers paid, who got hurt, and a practice rebuild you can join.',
+} = Astro.props;
+const full = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="site-name" href={url()}>{SITE_NAME}</a>
+      <nav aria-label="Site"><a href={url('about/')}>About</a></nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer">
+      <p>An independent project. Not affiliated with any government agency. Rebuilds are practice projects with fake data, not replacements for the real systems.</p>
+      <p><a href={url('about/')}>How entries are sourced</a></p>
+    </footer>
+  </body>
+</html>

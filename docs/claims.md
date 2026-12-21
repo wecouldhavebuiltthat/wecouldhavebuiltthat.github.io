@@ -1,0 +1,65 @@
+# EMPowerSF: claims and sources
+
+Accessed 2026-12-21. Every quote below was checked as an exact substring of the fetched article text.
+
+## Sources
+
+| Id | URL | Loaded? | How fetched |
+|---|---|---|---|
+| sfist-2024-03 | https://sfist.com/2024/03/01/sfusd-finally-replacing-their-disastrous-34-million-payroll-system-that-failed-to-actually-pay-people | yes | `curl -sL -A "Mozilla/5.0"`, HTTP 200, text extracted from the HTML |
+| edsource-2022-09 | https://edsource.org/updates/sfusd-board-approved-2-8-million-in-attempt-to-fix-payroll-system | yes, via second tool | curl returned HTTP 403 (Forbidden); loaded with the TinyFish `fetch_content` tool |
+| sf-standard-2022-03 | https://sfstandard.com/2022/03/30/flawed-contract-offers-clues-to-rough-rollout-of-sfusd-payroll/ | yes | `curl -sL -A "Mozilla/5.0"`, HTTP 200, text extracted from the HTML |
+| sf-standard-2023-03 | https://sfstandard.com/2023/03/13/sf-school-district-staff-went-unpaid-their-payroll-company-may-get-millions-more | yes | `curl -sL -A "Mozilla/5.0"`, HTTP 200, text extracted from the HTML |
+| (not cited) sfusd-transition-page | https://sfusd.edu/es/node/14526 | NO | curl returned HTTP 403 and an "Access denied" SFUSD page; TinyFish `fetch_content` returned `target_http_error` 403; WebFetch returned HTTP 403. Nothing was taken from this page. |
+
+Note on the SFist URL: the slug says "34-million", but the article's headline and body say $40 million. The entry uses the article text.
+
+## Claims
+
+| Field | Claim (as on the site) | Exact quote from source | Source id |
+|---|---|---|---|
+| agency | San Francisco Unified School District (SFUSD) | “The San Francisco Unified School District (SFUSD) started using a new payroll system called EMPower in January 2022” | sfist-2024-03 |
+| vendor[0] Infosys | Infosys: contract vendor for EMPowerSF | “The vendor, Infosys, did not have a contractual responsibility to remedy issues with the system.” | sf-standard-2022-03 |
+| vendor[0] role | As of March 2023 the district had paid Infosys $16.5 million, and a $5.1 million increase to the original contract was up for a board vote. | “A $5.1 million increase to the original contract with vendor Infosys is up for approval at a special school board meeting on Tuesday. That’s in addition to the $16.5 million the district already paid the company” | sf-standard-2023-03 |
+| vendor[1] Alvarez & Marsal | Alvarez & Marsal: consultant hired to improve staff payroll and address the crisis; $8.8 million contract as of March 2023 | “plus another $8.8 million to another consultant, Alvarez & Marsal, to improve staff payroll and address the crisis.” | sf-standard-2023-03 |
+| cost | 40000000 (US dollars) | “the district spent an estimated $40 million on it.” | sfist-2024-03 |
+| cost_note (SFist part) | SFist says the district spent “an estimated $40 million”, and that the initial contract was $9.5 million. | “The initial cost of the contract was $9.5 million, which grew and grew, until the district spent an estimated $40 million on it.” | sfist-2024-03 |
+| cost_note (EdSource part) | EdSource called it a $14 million system in September 2022. | “A $14 million payroll system that failed to pay hundreds of teachers and staff at San Francisco Unified School District on time or not at all” | edsource-2022-09 |
+| cost_note (not-added sentences) | These are different reports from different dates, and they are not added together. Other figures (the $2.8 million repair vote, the March 2023 payments) are separate. | Editorial scope statement, not a sourced claim. The separate figures are quoted in the what_broke and vendor rows. | sfist-2024-03, edsource-2022-09 |
+| start | 2022-01 | “The San Francisco Unified School District (SFUSD) started using a new payroll system called EMPower in January 2022” | sfist-2024-03 |
+| time_wasted | About two years of payment problems | “the payment problems have persisted for two years” | sfist-2024-03 |
+| status (dropped) | Dropped. In March 2024 the district announced it was replacing EMPower... | “the Chronicle reports SFUSD announced they were dumping EMPower.” | sfist-2024-03 |
+| status (replacement) | ...with a new system from Frontline Education, a transition expected to take a year and a half. | “it’s expected to take a year and a half to transition to the new system, which is called California Enterprise Resource System from the vendor Frontline Education.” | sfist-2024-03 |
+| what_broke[0] | EdSource reported in September 2022 that the EMPower payroll system had been full of bugs and problems since it launched in January. | “The EMPower payroll system has been full of bugs and problems since it launched in January.” | edsource-2022-09 |
+| what_broke[1] | Employees saw underpayments, canceled benefits, tax errors and delayed retirement contributions after the January 2022 rollout. | “Since the full implementation of EMPowerSF in January 2022, employees have seen underpayments, canceled benefits, tax errors and delayed retirement contributions.” | sf-standard-2023-03 |
+| what_broke[2] | Before the teachers union ended its occupation of district headquarters, administrators had to make good on roughly 1,000 underpayments, incorrect payments and missing paychecks. | “after administrators finally made good on roughly 1,000 underpayments, incorrect payments and missing paychecks.” | sf-standard-2022-03 |
+| what_broke[3] | In March 2023 a district staff report listed 66 known defects in the system, plus another 20 needed fixes or new requirements. | “One team would be dedicated to solving the 66 known defects and making another 20 needed fixes or new requirements, according to a staff report to be presented on Tuesday” | sf-standard-2023-03 |
+| what_broke[4] | SFUSD trustees voted in September 2022 to spend more than $2.8 million to repair the system. | “SFUSD trustees voted Wednesday to spend more than $2.8 million to repair it.” | edsource-2022-09 |
+| what_broke[5] | The payment problems persisted for two years. | “the payment problems have persisted for two years” | sfist-2024-03 |
+| human_impact[0] | Two months after the January 2022 launch, teachers were camping out at district headquarters to protest because payments weren’t showing up, or were far smaller than they were supposed to be. | “two months later, teachers were already camping out at district headquarters to protest because payments weren’t showing up, or were far smaller than they were supposed to be.” | sfist-2024-03 |
+| human_impact[1] | The United Educators of San Francisco ran a four-day, round-the-clock occupation of the district headquarters, and called it off after administrators made good on roughly 1,000 pay errors. | “the United Educators of San Francisco agreed to call off a four-day, round-the-clock occupation of the San Francisco Unified School District headquarters after administrators finally made good on roughly 1,000 underpayments, incorrect payments and missing paychecks.” | sf-standard-2022-03 |
+| human_impact[2] | One principal wrote a teacher a personal check for $4,500 to help cover her rent until the district paid her for the month. | “In one case, a principal wrote a personal check for $4,500 to a teacher to help cover her rent until the district paid her for the month.” | edsource-2022-09 |
+| human_impact[3] | Teachers and other workers cited the payroll problems as a reason for leaving the district. | “Teachers and other workers have cited the payroll fiasco as a reason for leaving the district.” | edsource-2022-09 |
+| human_impact[4] | In March 2023 the district said a reporting error would affect 2022 tax filings and returns. It had not yet confirmed whether the payroll system caused it. | “Last week, the district said that a reporting error would impact 2022 tax filings and returns but did not yet confirm if it had to do with the payroll system.” | sf-standard-2023-03 |
+| buyer_mistakes[0] | The contract did not require Infosys to fix problems with EMPowerSF. The district could withhold payment, threaten to end the agreement, or make repairs itself and seek reimbursement. | “the contract does not require that Infosys fix issues with EMPowerSF. While the district can withhold payment, threaten to end its agreement or conduct its own repairs and seek reimbursement, Infosys is not on the hook to address defaults in the contract itself.” | sf-standard-2022-03 |
+| buyer_mistakes[1] | The district, not Infosys, was responsible for moving data from the old payroll system to the new one. | “SFUSD, not Infosys, was responsible for migrating data between the old system and the new.” | sf-standard-2022-03 |
+| buyer_mistakes[2] | The contract left out payroll functions like state taxation and timesheets, and a procurement consultant asked by The Standard to review it said those gaps could have contributed to related errors. | “The contract also specifies that payroll functions like state taxation and timesheets would not be included. Ghamami noted that these could have contributed to related errors.” | sf-standard-2022-03 |
+| buyer_mistakes[3] | The reviewer said the district should have tied payment more clearly to the contract’s performance metrics, which he found largely subjective. | “the district should have been more explicit in tying payment to the performance metrics mentioned in the contract, which struck Ghamami as largely subjective.” | sf-standard-2022-03 |
+| buyer_mistakes[4] | The contract said the district would not pay more than the original $9.5 million, yet the district granted Infosys two additional pay increases. The reviewer called that a “red flag.” | “it was a “red flag” that the district granted two additional pay increases to Infosys” | sf-standard-2022-03 |
+| buyer_mistakes[4] (second quote) | (same row, contract limit) | “even though the contract stated that SFUSD would not pay more than the original amount of $9.5 million.” | sf-standard-2022-03 |
+| buyer_mistakes[5] | The reviewer saw no evidence that Infosys was ever in breach of contract. He said the problem was less the services Infosys delivered and more the contractual obligations the district defined. | “Ghamami saw no evidence that Infosys was ever in breach of contract (the district has said it doesn’t fault the contractor), suggesting that the fundamental issue with EMPowerSF was less about the services Infosys delivered and more about the company’s contractual obligations, as defined by the district.” | sf-standard-2022-03 |
+| vendor_response[0] | Infosys declined to comment when The Standard asked in March 2022. | “Infosys declined to comment.” | sf-standard-2022-03 |
+| vendor_response[1] | A district spokesperson (not the vendor) said in March 2022 that the district believed the errors were not the direct result of the vendor’s performance. | “At this time, we believe that errors we are experiencing are not the direct result of the vendor’s performance,” said SFUSD spokesperson” | sf-standard-2022-03 |
+
+## Left out
+
+- **The district transition page (sfusd.edu/es/node/14526)** could not be loaded by any tool (403 Access denied). Nothing depends on it, and the entry has no quote or translation from it. It is not in the entry's source list.
+- **"About $34 million over two years" (owner's note, taken from the SFist URL slug).** SFist's article says "an estimated $40 million". The entry uses $40 million. There is no $34 million figure in any of the four loaded sources.
+- **"Abandoned after two years of spending".** SFist says the payment problems persisted for two years and that the district announced in March 2024 it was dropping EMPower. It does not say the $40 million was all spent in two years, so the entry does not say that.
+- **End date.** SFist gives the March 2024 announcement but no date the system was switched off, and says the transition to the new system will take a year and a half. No `end` is set.
+- **Start date.** `start` is 2022-01, when the district started using the system (SFist). The contract and RFP work started earlier (The Standard mentions a 2017 RFP and a 2019 RFP). Those are not used for `start`.
+- **"A reviewer who saw no evidence of vendor breach"** is confirmed (buyer_mistakes[5]). The reviewer is a procurement consultant The Standard hired; he is described by role only, not named.
+- **"Payments to Infosys and Alvarez & Marsal as of March 2023"** is confirmed ($16.5 million paid to Infosys, $8.8 million for Alvarez & Marsal). These are kept out of the cost figure.
+- **Other figures not used.** $5.9 million SAP SuccessFactors package (The Standard, 2022); up to $300,000 estimated to fix payroll errors (The Standard, 2022); 44 extra administrative positions (a tweet embedded in SFist). None are tied to the headline cost.
+- **Union leaders, the superintendent and a deputy superintendent** are named in the sources and are deliberately not named in the entry. The Standard also quotes a school board commissioner; that quote is not used.
+- **No fraud, crime or strike claim** is made. The sources describe sit-ins, occupations and protests; the entry uses "camping out" (SFist) and "occupation" (The Standard).
