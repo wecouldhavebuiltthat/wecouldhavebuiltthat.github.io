@@ -1,0 +1,12 @@
+[Unit]
+Description=We Could've Built That: daily link check, CDT candidates, build, push approved commits
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/github/we-couldve-built-that
+ExecStart=%h/github/we-couldve-built-that/scripts/daily.sh
+# The script finds node itself through mise; this PATH is the minimal one it needs.
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+TimeoutStartSec=30min

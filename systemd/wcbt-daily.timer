@@ -1,0 +1,11 @@
+[Unit]
+Description=Run the We Could've Built That daily job
+
+[Timer]
+OnCalendar=daily
+# If the laptop was asleep or off at the scheduled time, run once when it wakes.
+Persistent=true
+RandomizedDelaySec=30min
+
+[Install]
+WantedBy=timers.target
