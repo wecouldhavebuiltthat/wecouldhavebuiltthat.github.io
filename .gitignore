@@ -28,3 +28,6 @@ pnpm-debug.log*
 
 # agent worktrees
 .claude/worktrees/
+
+# schema test build output (tests/schema.sh)
+.schema-test.*/
