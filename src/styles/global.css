@@ -54,9 +54,12 @@ li { margin-bottom: 0.6rem; }
 
 .cites { font: 0.7rem/1 var(--mono); margin-left: 0.15em; white-space: nowrap; }
 .cites a { font-weight: 700; padding: 0.2rem 0.1rem; }
+/* Citation beside the big cost: normal-size text, top right of the number, 24px+ tap target. */
+.cost .cites { display: inline-block; vertical-align: top; font: 700 1rem/1.5 var(--mono); letter-spacing: 0; margin-left: 0.3rem; color: var(--ink); }
+.cost .cites a { display: inline-block; min-width: 24px; min-height: 24px; padding: 0.15rem 0.2rem; text-align: center; text-decoration: underline; color: var(--ink); }
 
-.cost { color: var(--alarm); font-weight: 900; line-height: 0.95; letter-spacing: -0.03em; font-size: clamp(4rem, 24vw, 8rem); margin: 0; overflow-wrap: anywhere; }
-.cost.long { font-size: clamp(2.5rem, 13vw, 5rem); }
+.cost { color: var(--alarm); font-weight: 900; line-height: 0.95; letter-spacing: -0.03em; font-size: clamp(2.5rem, 14vw, 5rem); margin: 0; overflow-wrap: anywhere; }
+.cost.long { font-size: clamp(1.75rem, 9vw, 3.25rem); }
 .cost .est { display: block; font-size: 1.25rem; font-weight: 800; letter-spacing: 0.02em; text-transform: uppercase; color: var(--ink, currentColor); line-height: 1.2; margin-bottom: 0.25rem; }
 .cost-note { font-size: 1rem; color: var(--mute); margin-top: 0.5rem; }
 

@@ -1,6 +1,11 @@
 import { REPO_URL } from '../site.config';
 import { url } from './format';
 
+/** Full public URL of a page, from the configured site and base. */
+function pageUrl(path: string): string {
+  return new URL(url(path), import.meta.env.SITE).href;
+}
+
 function issue(title: string, body: string): string {
   return `${REPO_URL}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
 }
@@ -10,7 +15,7 @@ export function rebuildIssue(id: string, title: string): string {
     `Rebuild: ${title}`,
     [
       `I'd like to help rebuild: ${title}`,
-      `Project page: ${url(`projects/${id}/`)}`,
+      `Project page: ${pageUrl(`projects/${id}/`)}`,
       '',
       '## My skills',
       '',
@@ -46,7 +51,7 @@ export function correctionIssue(title?: string, id?: string): string {
   return issue(
     title ? `Correction: ${title}` : 'Correction: <entry name>',
     [
-      id ? `Project page: ${url(`projects/${id}/`)}` : 'Project page:',
+      id ? `Project page: ${pageUrl(`projects/${id}/`)}` : 'Project page:',
       '',
       '## Which claim is wrong',
       '',

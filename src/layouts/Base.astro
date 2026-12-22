@@ -8,7 +8,7 @@ interface Props {
 }
 const {
   title,
-  description = 'Public software projects that failed: what taxpayers paid, who got hurt, and a practice rebuild you can join.',
+  description = 'Public software projects that failed: what taxpayers paid, who got hurt, and the open source rebuild you can join.',
 } = Astro.props;
 const full = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
 ---
@@ -29,7 +29,7 @@ const full = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
     </header>
     <main id="main"><slot /></main>
     <footer class="site-footer">
-      <p>An independent project. Not affiliated with any government agency. Rebuilds are practice projects with fake data, not replacements for the real systems.</p>
+      <p>An independent project. Not affiliated with any government agency. Rebuild real software with open data — better than the legacy, privatized systems that don't serve us. Not a replacement for the real systems.</p>
       <p><a href={url('about/')}>How entries are sourced</a></p>
     </footer>
   </body>
