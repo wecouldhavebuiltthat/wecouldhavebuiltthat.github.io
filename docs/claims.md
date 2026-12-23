@@ -347,3 +347,84 @@ Note: the California State Auditor report 2020-628.2 and the 2025 high-risk repo
 - **No individual is named as having committed fraud or a crime.** The only people named are EDD's director (a public official quoted in an official hearing) and on-record sources speaking about their own roles (a former EDD investigator, a district attorney, an ID.me executive) — no rank-and-file EDD employee is named.
 - **The rebuild_scope concept** uses only sample, synthetic data (a sample claimant profile and a sample "suspicious" profile) and is not connected to, and does not claim to replace, any real identity-verification system, EDD's UI system, or ID.me's product.
 - **Removed per fact-check:** the "In September 2020" and "in October 2020" dates on the Bank of America and ID.me vendor roles (not load-bearing and avoided repeating specific dates not central to the claim); the clause about California's unemployment tax system not being updated "since the 1980s" (that's tax policy, not the software/fraud story this entry covers); the phrase "exploiting weak identity checks, not a system breach" (redundant with the audit-finding language already used); and the phrase "because it could not verify claimants' identities"/"because it could not verify the claimants' identities" (dropped from cost_note and what_broke[0] per fact-check review).
+
+# Cal-Access replacement (CARS): claims and sources
+
+Accessed 2026-12-22. Every quote below was checked programmatically as an exact substring (whitespace collapsed) of the fetched article/page/report text. CalMatters and the LA Times use curly quotes and apostrophes; the quotes keep them.
+
+## Sources
+
+| Id | URL | Loaded? | How fetched |
+|---|---|---|---|
+| calmatters-2026-12 | https://calmatters.org/politics/2026/12/california-campaign-finance-website-2/ | yes | Found with TinyFish search; read with TinyFish `fetch_content` and `curl -sL`, HTTP 200, text extracted from the HTML |
+| latimes-2026-12-04 | https://www.latimes.com/california/story/2026-12-04/why-california-campaign-finance-website-took-10-years-92-million | yes | TinyFish `fetch_content` and `curl -sL -A "Mozilla/5.0"`, HTTP 200, text extracted from the HTML. Same CalMatters story with LA Times copy edits |
+| sos-cars-project | https://www.sos.ca.gov/campaign-lobbying/helpful-resources/cal-access-replacement-system-project-cars-updates | yes | `curl -sL`, HTTP 200, text extracted from the HTML. Holds the "News & Updates" list, used in place of the news URL below |
+| sos-cars-golive | https://www.sos.ca.gov/campaign-lobbying/helpful-resources/cal-access-replacement-system-project-cars-updates/cal-access-replacement-system-cars-go-live-updates | yes | TinyFish `fetch_content` and `curl -sL`, HTTP 200, text extracted from the HTML |
+| sos-cars-q4-2024 | https://admin.cdn.sos.ca.gov/reports/2024/cars-progress-report-152407.pdf | yes | TinyFish `fetch_content` and `curl -sL` + `pdftotext`. Letter dated July 15, 2024, signed by Secretary of State Weber |
+| dof-bcp-2025-26 | https://bcp.dof.ca.gov/2526/FY2526_ORG0890_BCP7780.pdf | yes | TinyFish `fetch_content` and `curl -sL` + `pdftotext`. Dated 1/10/2025 |
+| (not cited) sos-cars-news | https://sos.ca.gov/campaign-lobbying/cal-access-replacement-system-project-cars-updates/cars-news-and-updates | NO | TinyFish returned `bot_blocked` (also for the www and helpful-resources variants); `curl -sL` got HTTP 404 for both. The same June 27, 2024 CGI award notice was read on sos-cars-project instead |
+| (not cited) sos-cars-golive-resources | https://www.sos.ca.gov/campaign-lobbying/helpful-resources/cal-access-replacement-system-project-cars-updates/cal-access-replacement-system-cars-go-live-updates/cal-access-replacement-system-go-live-resources | yes | TinyFish `fetch_content`. Loaded, but it only lists filing forms and guides; nothing from it is used |
+| (not cited) SB 1349 on leginfo | https://leginfo.legislature.ca.gov/ | not fetched | Optional; the bill number, author and 2016 chapter come from sos-cars-q4-2024 |
+
+## Claims
+
+| Field | Claim (as on the site) | Exact quote from source | Source id |
+|---|---|---|---|
+| agency | California Secretary of State | "Secretary of State Shirley Weber’s office told lawmakers" | calmatters-2026-12 |
+| agency | California Secretary of State | "Attached is the Secretary of State’s quarterly status report on the progress of the CAL-ACCESS Replacement System (CARS) Project" | sos-cars-q4-2024 |
+| vendor[0] | CGI Technologies and Solutions Inc., prime vendor (contract awarded June 2024) | "June 27, 2024: The California Secretary of State is pleased to announce the award of the CAL-ACCESS Replacement System (CARS) Project prime vendor contract to CGI Technologies and Solutions Inc." | sos-cars-project |
+| vendor[0] | Contract awarded June 27, 2024 | "Awarded the prime vendor contract to CGI Technologies and Solutions Inc. on Friday, June 27, 2024." | sos-cars-q4-2024 |
+| vendor[0] | Partnering with MapLight | "CGI is partnering with vendor MapLight" | sos-cars-q4-2024 |
+| cost | $92M, projected (estimate: true) | "A decade and $92 million in projected costs later, it’s still not done." | calmatters-2026-12 |
+| cost | $92M (headline) | "Why it took 10 years and $92 million for California to make a campaign finance website" | latimes-2026-12-04 |
+| cost / cost_note | Total project cost $92,352,324 in the January 2025 budget request | "Total Project Cost: $92,352,324" | dof-bcp-2025-26 |
+| cost_note | 2016 allocation: $11.6M one-time and $2.8M in ongoing fees to operate the site | "Lawmakers allocated $11.6 million in one-time costs for the project and $2.8 million in ongoing fees to operate the site" | calmatters-2026-12 |
+| cost_note | About $37M of the $80M already allocated had been spent | "Heinlein testified that the department has spent about $37 million of the $80 million already allocated." | calmatters-2026-12 |
+| cost_note | The office asked for $11.8M more at May 2026 hearings | "officials with the secretary of state’s office appeared at two May legislative hearings to ask lawmakers for the additional $11.8 million." | calmatters-2026-12 |
+| start | 2016 | "When then-Gov. Jerry Brown signed a bill in 2016 to update California’s primitive campaign finance website" | calmatters-2026-12 |
+| start | 2016 (SB 1349) | "Senate Bill 1349 (Hertzberg—Ch. 845, Stat. of 2016)" | sos-cars-q4-2024 |
+| time_wasted | Due by Dec. 31, 2019 | "gave the secretary of state’s office a Dec. 31, 2019 deadline." | calmatters-2026-12 |
+| time_wasted | Still not live a decade after the 2016 law | "A decade and $92 million in projected costs later, it’s still not done." | calmatters-2026-12 |
+| status | In October 2026 go-live was postponed to February 16, 2027 | "October 29, 2026: The October and November editions of the CARS Stakeholder Bulletin have been combined into one newsletter. The CARS Project go-live date has been postponed to February 16, 2027." | sos-cars-project |
+| status | Status "In Development" | "Current Status: In Development" | sos-cars-golive |
+| status | Target go-live February 16, 2027 | "Target Go-Live Date: February 16, 2027" | sos-cars-golive |
+| what_broke[0] | No significant makeover since the early 2000s | "the website the public uses to track money in politics, hasn’t had a significant makeover since the early 2000s" | calmatters-2026-12 |
+| what_broke[0] | Runs on an unsupported technology platform | "is running on an unsupported technology platform" | dof-bcp-2025-26 |
+| what_broke[1] | Ten years and $92M in projected costs later, still not done | "A decade and $92 million in projected costs later, it’s still not done." | latimes-2026-12-04 |
+| what_broke[1] | 2016 law set a Dec. 31, 2019 deadline | "gave the secretary of state’s office a Dec. 31, 2019 deadline." | calmatters-2026-12 |
+| what_broke[2] | According to Heerwagen, Weber's office judged it not functional or user friendly | "When Weber succeeded him in 2021 and reviewed the project, her office decided that what had been built was not functional or user friendly, Heerwagen said." | calmatters-2026-12 |
+| what_broke[2] | They scrapped everything and started over | "They scrapped everything and started over." | calmatters-2026-12 |
+| what_broke[2] | Heerwagen is a tech investor | "Silicon Valley tech investor Jim Heerwagen" | calmatters-2026-12 |
+| what_broke[2] | Heerwagen helped write the 2016 law | "Heerwagen worked with Hertzberg to write a bill" | calmatters-2026-12 |
+| what_broke[2] | State budget request says the previous iteration was paused and restarted | "the previous iteration was paused and restarted with a new path forward toward an acceptable system" | dof-bcp-2025-26 |
+| what_broke[3] | Promised by November 2026 | "“Just to underline, we believe this is gonna be up and operating by November 2026, just a few months away?” “Yes,” Heinlein said." | calmatters-2026-12 |
+| what_broke[3] | Pushed to Feb. 16 shortly before Nov. 16, blaming unfinished software | "But shortly before the promised Nov. 16 deadline, Weber’s office again extended the rollout to Feb. 16, blaming the most recent delay on unfinished software." | calmatters-2026-12 |
+| what_broke[3] | Feb. 16 is February 16, 2027 | "February 16, 2027 - New CAL-ACCESS system will be online and available" | sos-cars-golive |
+| human_impact[0] | Filers often outsource the work to private law firms because the site is so complicated | "Politicians, campaign donors and lobbyists who are legally required to file all sorts of information often outsource the labor to private law firms because using the website is so complicated." | calmatters-2026-12 |
+| human_impact[0] | Same (LA Times) | "often outsource the labor to private law firms because using the website is so complicated" | latimes-2026-12-04 |
+| human_impact[1] | Even harder for the public | "Navigating the site is even harder for people looking for information about who’s spending money to influence politicians." | calmatters-2026-12 |
+| human_impact[1] | Same (LA Times) | "Navigating the site is even harder for people looking for information about who’s spending money to influence politicians." | latimes-2026-12-04 |
+| human_impact[2] | Hertzberg quote | "I can’t even figure out Cal-Access. It’s horrible,” said Hertzberg" | calmatters-2026-12 |
+| human_impact[2] | Hertzberg wrote the 2016 law | "The law’s author, former Democratic Sen. Robert Hertzberg" | calmatters-2026-12 |
+| human_impact[2] | Hertzberg wrote the 2016 law | "Senate Bill 1349 (Hertzberg—Ch. 845, Stat. of 2016)" | sos-cars-q4-2024 |
+| human_impact[3] | Loy quote | "“The whole point in modernizing the website was to increase transparency,” Loy said." | calmatters-2026-12 |
+| human_impact[3] | Loy is with the First Amendment Coalition | "First Amendment Coalition Legal Director David Loy" | calmatters-2026-12 |
+| buyer_mistakes[0] | Asked for $11.8M more months before its own November deadline | "Just a few months from their November deadline, officials with the secretary of state’s office appeared at two May legislative hearings to ask lawmakers for the additional $11.8 million." | calmatters-2026-12 |
+| buyer_mistakes[0] | Lawmakers grilled the assistant director | "committee members grilled Heinlein on why project leaders were asking for money so close to their deadline." | calmatters-2026-12 |
+| buyer_mistakes[1] | Weber's office scrapped it and started over, according to Heerwagen | "her office decided that what had been built was not functional or user friendly, Heerwagen said." | calmatters-2026-12 |
+| buyer_mistakes[2] | Contractors left; replacing them was slow | "Some contractors left and had to be replaced, which does not happen quickly at a state agency." | calmatters-2026-12 |
+| buyer_mistakes[2] | Attributed to Heerwagen | "caused the delays, Heerwagen said." | calmatters-2026-12 |
+| buyer_mistakes[3] | Cabaldon blamed input from lobbying firms and outside groups | "Democratic Sen. Christopher Cabaldon of Napa blamed too much input from lobbying firms and other outside groups for slowing down the project." | calmatters-2026-12 |
+| buyer_mistakes[3] | Budget requests lawmakers had to pay for but had no input in | "to budget requests that we have to pay for that we had nothing to no input in determining in the first place" | calmatters-2026-12 |
+| buyer_mistakes[4] | Declined to make the assistant director available; didn't answer emailed questions | "The secretary of state’s office declined to make John Heinlein, the project’s assistant director, available for an interview and did not answer questions about the project sent by email." | calmatters-2026-12 |
+| buyer_mistakes[4] | Same (LA Times) | "declined to make John Heinlein, the project’s assistant director, available for an interview" | latimes-2026-12-04 |
+
+## Left out
+
+- **No cost totals were computed.** $92M is the projected total (CalMatters; the BCP gives $92,352,324). The $80M already allocated, the $11.8M request, the $37M spent, and the 2016 $11.6M one-time / $2.8M ongoing figures overlap or measure different things and are never added. The "more than seven times" growth is CalMatters' phrase ("a budget that ballooned to more than seven times in size"); it is not used on the site and not recomputed.
+- **The BCP's $15.065 million 2025-26 request** and the Q4 report's "approved budget of $12.31 million for Fiscal Year 2023-24" are single-year figures, not used, to avoid stacking overlapping numbers.
+- **No `end` date.** The SOS go-live page lists "Current Status: In Development" and a target of February 16, 2027. The system has not gone live, so the entry has no end date. The year 2027 for "Feb. 16" comes from the SOS pages, not from the article (which gives no year).
+- **Earlier vendors are not named.** Neither article names who built the scrapped first version. CGI (prime vendor since June 2024) and MapLight (its partner, per the Q4 report) are listed only as the current vendors; no source blames either one for any delay, and the entry does not. The "unfinished software" behind the latest delay is attributed by CalMatters to no vendor, so the entry doesn't name one. vendor_response is empty: no vendor statement was found.
+- **People.** Named: public officials and public figures (Weber, Hertzberg, Cabaldon, Loy, Heerwagen). John Heinlein testified publicly as the project's assistant director but is described by role only. Other figures in the story (Quirk-Silva, Padilla, Brown) are not named on the site. Padilla's departure "brought all progress to a halt" per Heerwagen; left out as it is one man's account of a predecessor and not needed.
+- **Also found, not used:** a CalMatters commentary (2026-12-16) on state tech troubles and a 2024 CalMatters story saying the site wouldn't be fixed for years. Neither was needed for any claim. The CalMatters line about digitizing "30-year-old PDFs one by one" was left out as background.
+- **The rebuild_scope concept** is our proposal: an open-source search site over campaign finance data the state already publishes. It is not a filing system and does not claim to replace Cal-Access or CARS.
